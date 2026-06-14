@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEST — Ремонт квартир под ключ</title>
+<meta name="description" content="Дизайн и ремонт квартир под ключ. Прозрачная смета, фиксированный срок, гарантия 3 года. Бесплатный замер.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════
+   NEST — Warm Scandinavian Minimal
+   Palette: Warm cream + terracotta + charcoal
+   Fonts: Fraunces (display) + Manrope (body)
+   ════════════════════════════════════════ */
+
+:root{
+  --cream:#FAF6F0;
+  --cream2:#F2EBE2;
+  --sand:#E8DCCC;
+  --terracotta:#C7714F;
+  --terracotta-lt:#E0967A;
+  --terracotta-pale:#F5E4DC;
+  --charcoal:#2B2724;
+  --charcoal2:#3A352F;
+  --muted:#8A7F73;
+  --line:#E5DACB;
+  --white:#FFFFFF;
+  --radius:14px;
+  --radius-sm:8px;
+  --shadow:0 4px 24px rgba(43,39,36,.06);
+  --shadow-lg:0 24px 60px rgba(43,39,36,.14);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Manrope',sans-serif;
+  background:var(--cream);color:var(--charcoal);
+  line-height:1.65;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+ul{list-style:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+h1,h2,h3,.display{font-family:'Fraunces',serif;line-height:1.1;font-weight:500;letter-spacing:-.01em}
+em{font-style:italic;color:var(--terracotta)}
+
+/* ── Page routing ── */
+.page{display:none}
+.page.active{display:block;animation:fadeIn .4s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ══════════ BUTTONS ══════════ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:'Manrope',sans-serif;font-weight:700;font-size:.88rem;
+  padding:15px 30px;border:1.5px solid transparent;
+  border-radius:50px;cursor:pointer;transition:all .25s ease;white-space:nowrap;
+}
+.btn-terra{background:var(--terracotta);color:#fff;border-color:var(--terracotta)}
+.btn-terra:hover{background:#B5613F;transform:translateY(-2px);box-shadow:0 10px 26px rgba(199,113,79,.35)}
+.btn-dark{background:var(--charcoal);color:var(--cream);border-color:var(--charcoal)}
+.btn-dark:hover{background:var(--charcoal2);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--charcoal);border-color:var(--charcoal)}
+.btn-outline:hover{background:var(--charcoal);color:var(--cream)}
+.btn-outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.btn-outline-light:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.btn-white{background:#fff;color:var(--charcoal);border-color:#fff}
+.btn-white:hover{background:var(--cream2);transform:translateY(-2px)}
+.btn-lg{padding:18px 38px;font-size:.95rem}
+.btn-sm{padding:11px 22px;font-size:.8rem}
+.btn-full{width:100%}
+
+/* ══════════ NAV ══════════ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  background:rgba(250,246,240,.85);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;height:80px;gap:2rem}
+.nav-logo{
+  font-family:'Fraunces',serif;font-size:1.6rem;font-weight:600;
+  color:var(--charcoal);display:flex;align-items:center;gap:10px;cursor:pointer;white-space:nowrap;
+}
+.nav-logo-mark{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--terracotta);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif;font-size:1.1rem;font-style:italic;flex-shrink:0;
+}
+.nav-links{display:flex;gap:.2rem;flex:1;justify-content:center}
+.nav-link{
+  font-size:.88rem;font-weight:600;color:var(--muted);
+  padding:8px 18px;border-radius:50px;transition:all .2s;cursor:pointer;
+}
+.nav-link:hover,.nav-link.active{color:var(--charcoal);background:var(--cream2)}
+.nav-right{display:flex;align-items:center;gap:1rem;margin-left:auto}
+.nav-phone{font-size:.88rem;font-weight:700;color:var(--charcoal);display:flex;align-items:center;gap:8px}
+.nav-phone-dot{width:8px;height:8px;border-radius:50%;background:#7CB87F;flex-shrink:0;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hamb{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.hamb span{display:block;width:22px;height:2px;background:var(--charcoal);border-radius:2px}
+
+/* Mobile menu */
+.mob-menu{display:none;position:fixed;inset:0;background:var(--cream);z-index:600;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem}
+.mob-menu.open{display:flex}
+.mob-close{position:absolute;top:1.5rem;right:1.8rem;background:none;border:none;font-size:1.8rem;cursor:pointer;color:var(--charcoal)}
+.mob-link{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:500;color:var(--charcoal)}
+.mob-link.active{color:var(--terracotta)}
+
+/* ══════════ HERO ══════════ */
+.hero{
+  padding-top:80px;min-height:100vh;
+  display:grid;grid-template-columns:1.1fr 1fr;
+  align-items:center;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;left:-180px;top:30%;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,var(--terracotta-pale) 0%,transparent 70%);
+  opacity:.7;pointer-events:none;
+}
+.hero-left{padding:4rem 3rem 4rem 0;position:relative;z-index:2}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--terracotta);background:var(--terracotta-pale);
+  padding:8px 18px;border-radius:50px;margin-bottom:1.8rem;
+}
+.hero-title{font-size:clamp(2.8rem,5.5vw,4.6rem);color:var(--charcoal);margin-bottom:1.4rem}
+.hero-sub{font-size:1.05rem;color:var(--muted);max-width:460px;margin-bottom:2.4rem;font-weight:400;line-height:1.85}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.hero-trust{display:flex;gap:2.5rem;flex-wrap:wrap;padding-top:2rem;border-top:1px solid var(--line)}
+.trust-num{font-family:'Fraunces',serif;font-size:2.2rem;color:var(--charcoal);font-weight:600;line-height:1}
+.trust-label{font-size:.8rem;color:var(--muted);margin-top:.3rem}
+
+.hero-right{position:relative;height:100%;min-height:560px;overflow:hidden}
+.hero-right img{width:100%;height:100%;object-fit:cover;border-radius:0 0 0 32px}
+.hero-card{
+  position:absolute;bottom:2.5rem;left:-2rem;z-index:3;
+  background:#fff;border-radius:var(--radius);padding:1.3rem 1.6rem;
+  box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:14px;
+  animation:floatY 5s ease-in-out infinite;min-width:230px;
+}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero-card-icon{
+  width:48px;height:48px;border-radius:50%;background:var(--terracotta-pale);
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;
+}
+.hero-card-text strong{display:block;font-family:'Fraunces',serif;font-size:1.05rem;color:var(--charcoal)}
+.hero-card-text span{font-size:.78rem;color:var(--muted)}
+
+/* ══════════ TICKER ══════════ */
+.ticker{background:var(--charcoal);padding:1rem 0;overflow:hidden}
+.ticker-track{display:flex;animation:tickerMove 28s linear infinite;white-space:nowrap}
+.ticker-item{
+  font-family:'Fraunces',serif;font-size:1.05rem;font-style:italic;color:var(--cream);
+  padding:0 2.5rem;display:flex;align-items:center;gap:1.5rem;
+}
+.ticker-item::after{content:'✺';font-size:.7rem;color:var(--terracotta-lt)}
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══════════ SECTIONS ══════════ */
+.section{padding:6.5rem 0}
+.section-sm{padding:4rem 0}
+.section-charcoal{background:var(--charcoal);color:var(--cream)}
+.section-sand{background:var(--cream2)}
+.section-label{
+  font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--terracotta);margin-bottom:.8rem;
+  display:flex;align-items:center;gap:.7rem;
+}
+.section-label::before{content:'';width:1.6rem;height:2px;background:var(--terracotta)}
+.section-title{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:1rem}
+.section-sub{font-size:1rem;color:var(--muted);max-width:540px;line-height:1.85}
+.section-charcoal .section-sub{color:rgba(250,246,240,.55)}
+.section-charcoal .section-label{color:var(--terracotta-lt)}
+.section-charcoal .section-label::before{background:var(--terracotta-lt)}
+.section-head{margin-bottom:3rem}
+.section-head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+
+/* ══════════ SERVICES GRID ══════════ */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.service-card{
+  background:#fff;border-radius:var(--radius);overflow:hidden;
+  transition:transform .3s,box-shadow .3s;border:1px solid var(--line);
+}
+.service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.service-img{aspect-ratio:4/3;overflow:hidden;position:relative}
+.service-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.service-card:hover .service-img img{transform:scale(1.06)}
+.service-price-tag{
+  position:absolute;bottom:1rem;left:1rem;z-index:2;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+  border-radius:50px;padding:6px 16px;
+  font-family:'Fraunces',serif;font-size:.95rem;font-weight:600;color:var(--charcoal);
+}
+.service-price-tag span{font-size:.7rem;color:var(--muted);font-family:'Manrope',sans-serif;font-weight:500}
+.service-body{padding:1.6rem}
+.service-name{font-size:1.35rem;margin-bottom:.6rem}
+.service-desc{font-size:.88rem;color:var(--muted);line-height:1.8;margin-bottom:1.2rem}
+.service-link{font-size:.85rem;font-weight:700;color:var(--terracotta);display:flex;align-items:center;gap:6px;transition:gap .2s}
+.service-card:hover .service-link{gap:10px}
+
+/* ══════════ PROCESS ══════════ */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.process-card{
+  background:var(--charcoal2);border-radius:var(--radius);padding:2.2rem;
+  position:relative;overflow:hidden;transition:background .25s;
+}
+.process-card:hover{background:#454039}
+.process-num{
+  font-family:'Fraunces',serif;font-size:3.6rem;font-style:italic;
+  color:var(--terracotta-lt);line-height:1;margin-bottom:1.2rem;
+}
+.process-title{font-size:1.15rem;margin-bottom:.6rem;color:var(--cream)}
+.process-desc{font-size:.85rem;color:rgba(250,246,240,.55);line-height:1.75}
+
+/* ══════════ GALLERY / PROJECTS ══════════ */
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(2,240px);gap:1rem;
+}
+.gallery-item{
+  position:relative;border-radius:var(--radius);overflow:hidden;cursor:pointer;
+  transition:transform .35s;
+}
+.gallery-item:hover{transform:scale(.98)}
+.gallery-item.big{grid-column:span 2;grid-row:span 2}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .3s}
+.gallery-item:hover img{transform:scale(1.06)}
+.gallery-overlay{
+  position:absolute;inset:0;background:linear-gradient(to top,rgba(43,39,36,.75) 0%,transparent 50%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:1.2rem;color:#fff;
+}
+.gallery-tag{
+  display:inline-block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+  background:var(--terracotta);padding:4px 12px;border-radius:50px;margin-bottom:.5rem;width:fit-content;
+}
+.gallery-name{font-family:'Fraunces',serif;font-size:1.15rem}
+.gallery-meta{font-size:.75rem;opacity:.7;margin-top:.1rem}
+
+/* ══════════ NUMBERS ══════════ */
+.numbers-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.number-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:2.2rem;text-align:center;transition:transform .25s,box-shadow .25s;
+}
+.number-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.number-big{font-family:'Fraunces',serif;font-size:2.8rem;color:var(--terracotta);font-weight:600;line-height:1}
+.number-label{font-size:.85rem;color:var(--muted);margin-top:.6rem;font-weight:600}
+
+/* ══════════ REVIEWS ══════════ */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.review-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:2rem;transition:transform .25s,box-shadow .25s}
+.review-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.review-stars{color:var(--terracotta);font-size:1rem;margin-bottom:1.1rem}
+.review-text{font-family:'Fraunces',serif;font-style:italic;font-size:1.05rem;color:var(--charcoal2);line-height:1.75;margin-bottom:1.4rem;font-weight:400}
+.review-author{display:flex;align-items:center;gap:12px}
+.review-avatar{
+  width:42px;height:42px;border-radius:50%;background:var(--terracotta-pale);
+  color:var(--terracotta);font-weight:700;font-size:.85rem;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.review-name strong{display:block;font-size:.9rem}
+.review-name span{font-size:.78rem;color:var(--muted)}
+
+/* ══════════ CTA BANNER ══════════ */
+.cta-banner{
+  background:var(--terracotta);border-radius:24px;
+  padding:4rem;position:relative;overflow:hidden;color:#fff;
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:3rem;
+}
+.cta-banner::before{
+  content:'✺';position:absolute;right:-1rem;bottom:-3rem;
+  font-size:14rem;color:rgba(255,255,255,.08);line-height:1;pointer-events:none;
+}
+.cta-title{font-size:clamp(1.7rem,3.5vw,2.6rem);margin-bottom:.6rem;color:#fff}
+.cta-sub{font-size:.95rem;color:rgba(255,255,255,.85);max-width:480px}
+.cta-actions{position:relative;z-index:1;display:flex;flex-direction:column;gap:.7rem}
+
+/* ══════════ FAQ ══════════ */
+.faq-list{display:flex;flex-direction:column;gap:.7rem;max-width:780px}
+.faq-item{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:1.4rem 1.6rem;background:none;border:none;cursor:pointer;
+  font-family:'Manrope',sans-serif;font-size:.95rem;font-weight:700;text-align:left;transition:background .15s;
+}
+.faq-q:hover{background:var(--cream2)}
+.faq-q.open{background:var(--terracotta-pale);color:var(--terracotta)}
+.faq-icon{font-family:'Fraunces',serif;font-size:1.4rem;color:var(--terracotta);flex-shrink:0;transition:transform .25s}
+.faq-q.open .faq-icon{transform:rotate(45deg)}
+.faq-a{font-size:.88rem;color:var(--muted);line-height:1.85;max-height:0;overflow:hidden;transition:max-height .3s,padding .3s}
+.faq-a.open{max-height:240px;padding:0 1.6rem 1.4rem}
+
+/* ══════════ ABOUT PAGE ══════════ */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.split.reverse{direction:rtl}
+.split.reverse>*{direction:ltr}
+.split-img{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;position:relative}
+.split-img img{width:100%;height:100%;object-fit:cover}
+.split-badge{
+  position:absolute;bottom:1.5rem;right:-1.5rem;background:#fff;border-radius:var(--radius);
+  padding:1.3rem 1.7rem;box-shadow:var(--shadow-lg);
+}
+.split-badge strong{font-family:'Fraunces',serif;font-size:2.1rem;display:block;line-height:1;color:var(--terracotta)}
+.split-badge span{font-size:.78rem;color:var(--muted);font-weight:600}
+
+.timeline{display:flex;flex-direction:column;position:relative}
+.timeline::before{content:'';position:absolute;left:24px;top:0;bottom:0;width:2px;background:var(--line)}
+.timeline-item{display:flex;gap:2rem;padding:0 0 2.4rem 4rem;position:relative}
+.timeline-dot{
+  position:absolute;left:0;top:0;width:50px;height:50px;border-radius:50%;
+  background:var(--terracotta);color:#fff;border:5px solid var(--cream);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif;font-size:.9rem;z-index:1;
+}
+.timeline-year{font-family:'Fraunces',serif;font-size:1.4rem;color:var(--terracotta);margin-bottom:.3rem;font-style:italic}
+.timeline-title{font-size:1.15rem;margin-bottom:.4rem}
+.timeline-desc{font-size:.86rem;color:var(--muted);line-height:1.8}
+
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.team-card{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#fff;transition:transform .3s,box-shadow .3s}
+.team-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.team-img{aspect-ratio:1;overflow:hidden;background:var(--cream2)}
+.team-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.team-card:hover .team-img img{transform:scale(1.05)}
+.team-info{padding:1.2rem}
+.team-name{font-family:'Fraunces',serif;font-size:1.1rem;margin-bottom:.2rem}
+.team-role{font-size:.75rem;color:var(--terracotta);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.value-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:2rem;text-align:center;transition:transform .25s}
+.value-card:hover{transform:translateY(-5px)}
+.value-icon{font-size:2rem;margin-bottom:1rem}
+.value-title{font-family:'Fraunces',serif;font-size:1.15rem;margin-bottom:.6rem}
+.value-desc{font-size:.85rem;color:var(--muted);line-height:1.8}
+
+/* ══════════ INNER PAGE HERO ══════════ */
+.page-hero{
+  background:var(--cream2);margin-top:80px;
+  padding:5rem 0 4rem;position:relative;overflow:hidden;
+}
+.page-hero::before{
+  content:'✺';position:absolute;right:-2rem;top:50%;transform:translateY(-50%);
+  font-size:16rem;color:rgba(199,113,79,.05);line-height:1;pointer-events:none;
+}
+.breadcrumb{display:flex;gap:.5rem;font-size:.8rem;color:var(--muted);font-weight:600;margin-bottom:1rem;position:relative;z-index:1;flex-wrap:wrap}
+.breadcrumb span{color:var(--terracotta);cursor:pointer}
+.page-hero h1{font-size:clamp(2.2rem,5vw,3.8rem);position:relative;z-index:1}
+.page-hero p{color:var(--muted);margin-top:.6rem;font-size:1rem;position:relative;z-index:1;max-width:480px}
+
+/* ══════════ SERVICE TIERS PAGE ══════════ */
+.tiers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.tier-card{
+  background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:2.4rem;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.tier-card.featured{border-color:var(--terracotta);background:var(--terracotta-pale);position:relative}
+.tier-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.tier-badge{
+  position:absolute;top:-12px;right:1.6rem;background:var(--terracotta);color:#fff;
+  font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+  padding:5px 14px;border-radius:50px;
+}
+.tier-name{font-family:'Fraunces',serif;font-size:1.5rem;margin-bottom:.4rem}
+.tier-price{font-family:'Fraunces',serif;font-size:2.4rem;color:var(--terracotta);font-weight:600;margin-bottom:.2rem}
+.tier-price span{font-size:1rem;color:var(--muted);font-family:'Manrope',sans-serif;font-weight:500}
+.tier-desc{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.7}
+.tier-features{display:flex;flex-direction:column;gap:.7rem;margin-bottom:2rem;flex:1}
+.tier-feature{display:flex;align-items:flex-start;gap:10px;font-size:.86rem}
+.tier-feature::before{content:'✓';color:var(--terracotta);font-weight:700;flex-shrink:0}
+
+/* ══════════ PROJECTS PAGE FILTER ══════════ */
+.filter-tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.filter-tab{
+  padding:10px 22px;border:1.5px solid var(--line);border-radius:50px;
+  font-size:.82rem;font-weight:700;background:#fff;cursor:pointer;transition:all .2s;
+}
+.filter-tab.active,.filter-tab:hover{border-color:var(--terracotta);background:var(--terracotta);color:#fff}
+.projects-full-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.project-full-card{
+  border-radius:var(--radius);overflow:hidden;position:relative;aspect-ratio:4/5;cursor:pointer;
+  transition:transform .3s;
+}
+.project-full-card:hover{transform:scale(.98)}
+.project-full-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.project-full-card:hover img{transform:scale(1.06)}
+
+/* ══════════ CONTACT PAGE ══════════ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.contact-block{display:flex;gap:1.2rem;padding:1.5rem;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-bottom:1rem;transition:border-color .2s}
+.contact-block:hover{border-color:var(--terracotta)}
+.contact-icon{
+  width:48px;height:48px;border-radius:50%;background:var(--terracotta-pale);
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;
+}
+.contact-block h4{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--terracotta);margin-bottom:.4rem}
+.contact-block p{font-size:.95rem;font-weight:600}
+.contact-block small{font-size:.8rem;color:var(--muted)}
+
+.form-card{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:2.6rem;box-shadow:var(--shadow-lg)}
+.form-title{font-family:'Fraunces',serif;font-size:1.8rem;margin-bottom:.5rem}
+.form-sub{font-size:.86rem;color:var(--muted);margin-bottom:1.8rem;line-height:1.7}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.9rem}
+.form-label{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--terracotta)}
+.form-input{
+  padding:13px 18px;background:var(--cream);border:1.5px solid var(--line);
+  border-radius:var(--radius-sm);font-family:'Manrope',sans-serif;font-size:.92rem;color:var(--charcoal);outline:none;
+  transition:border-color .15s,background .15s;
+}
+.form-input:focus{border-color:var(--terracotta);background:#fff}
+.form-input::placeholder{color:var(--muted)}
+select.form-input{cursor:pointer}
+textarea.form-input{resize:vertical;min-height:110px}
+.form-success{
+  display:none;background:#E8F3E9;border:1px solid #B8DBC0;
+  border-radius:var(--radius-sm);padding:1rem 1.2rem;color:#3E7E4D;font-size:.88rem;font-weight:600;margin-top:.8rem;
+}
+.form-success.show{display:block}
+.map-placeholder{
+  background:var(--cream2);border:2px dashed var(--line);border-radius:var(--radius);height:280px;margin-top:1.5rem;
+  display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;font-weight:700;
+}
+
+/* ══════════ MODAL ══════════ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(43,39,36,.6);z-index:800;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .25s;padding:1rem;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{
+  background:#fff;border-radius:24px;max-width:520px;width:100%;padding:2.6rem;
+  position:relative;transform:translateY(20px) scale(.97);transition:transform .25s;overflow:hidden;
+}
+.modal-overlay.open .modal{transform:translateY(0) scale(1)}
+.modal::before{content:'✺';position:absolute;right:-1.5rem;top:-2rem;font-size:9rem;color:var(--terracotta-pale);line-height:1;pointer-events:none}
+.modal-close{position:absolute;top:1.3rem;right:1.5rem;background:var(--cream2);border:none;width:36px;height:36px;border-radius:50%;color:var(--charcoal);font-size:1.2rem;cursor:pointer;z-index:1;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:var(--terracotta-pale);color:var(--terracotta)}
+.modal-eyebrow{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--terracotta);margin-bottom:.6rem;position:relative;z-index:1}
+.modal-title{font-family:'Fraunces',serif;font-size:1.9rem;margin-bottom:.4rem;position:relative;z-index:1}
+.modal-sub{font-size:.88rem;color:var(--muted);margin-bottom:1.6rem;position:relative;z-index:1}
+
+/* ══════════ FOOTER ══════════ */
+.footer{background:var(--charcoal);color:var(--cream);padding:4.5rem 0 0}
+.footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1.2fr;gap:3rem;margin-bottom:3rem}
+.footer-logo{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:600;margin-bottom:.8rem;display:flex;align-items:center;gap:10px}
+.footer-desc{font-size:.86rem;color:rgba(250,246,240,.5);line-height:1.85;max-width:260px;margin-bottom:1.4rem}
+.footer-socials{display:flex;gap:.6rem}
+.fsoc{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.07);border:none;color:rgba(250,246,240,.6);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s}
+.fsoc:hover{background:var(--terracotta);color:#fff}
+.footer-col h4{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:rgba(250,246,240,.4);margin-bottom:1.1rem}
+.footer-col a,.footer-col span{display:block;font-size:.88rem;color:rgba(250,246,240,.65);margin-bottom:.6rem;cursor:pointer;transition:color .15s}
+.footer-col a:hover,.footer-col span:hover{color:var(--terracotta-lt)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding:1.4rem 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem}
+.footer-copy{font-size:.78rem;color:rgba(250,246,240,.35)}
+.footer-legal{display:flex;gap:1.4rem}
+.footer-legal a{font-size:.78rem;color:rgba(250,246,240,.35)}
+.footer-legal a:hover{color:rgba(250,246,240,.7)}
+
+/* ══════════ FLOATING CTA ══════════ */
+.float-cta{
+  position:fixed;bottom:2rem;right:2rem;z-index:400;
+  background:var(--terracotta);color:#fff;border:none;
+  font-family:'Manrope',sans-serif;font-weight:700;font-size:.88rem;
+  padding:17px 30px;border-radius:50px;cursor:pointer;
+  display:flex;align-items:center;gap:10px;
+  box-shadow:0 12px 30px rgba(199,113,79,.4);
+  transition:transform .2s,box-shadow .2s;
+  animation:pulseCta 2.6s ease-in-out infinite;
+}
+.float-cta:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 36px rgba(199,113,79,.5)}
+@keyframes pulseCta{0%,100%{box-shadow:0 12px 30px rgba(199,113,79,.4)}50%{box-shadow:0 12px 30px rgba(199,113,79,.6),0 0 0 10px rgba(199,113,79,.08)}}
+
+/* ══════════ TOAST ══════════ */
+.toast{
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(90px);
+  z-index:900;background:var(--charcoal);color:var(--cream);border-left:4px solid var(--terracotta);
+  padding:14px 24px;border-radius:var(--radius-sm);font-size:.85rem;font-weight:600;
+  box-shadow:var(--shadow-lg);opacity:0;transition:transform .3s,opacity .3s;white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* ══════════ ANIM ══════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fadeUp .6s ease both}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}
+
+/* ══════════ RESPONSIVE ══════════ */
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{min-height:420px;order:-1}
+  .hero-right img{border-radius:0 0 32px 32px}
+  .hero-card{left:1.5rem}
+  .services-grid,.process-grid,.numbers-row,.reviews-grid,.team-grid,.values-grid,.tiers-grid,.projects-full-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,220px)}
+  .gallery-item.big{grid-column:span 2;grid-row:span 1}
+  .split,.contact-grid{grid-template-columns:1fr;gap:2.5rem}
+  .split.reverse{direction:ltr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .nav-links,.nav-phone{display:none}
+  .hamb{display:flex}
+  .services-grid,.process-grid,.numbers-row,.reviews-grid,.team-grid,.values-grid,.tiers-grid,.projects-full-grid,.gallery-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-rows:repeat(6,200px)}
+  .gallery-item.big{grid-column:span 1}
+  .form-row{grid-template-columns:1fr}
+  .cta-banner{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-trust{gap:1.6rem}
+  .float-cta span.fc-text{display:none}
+  .float-cta{padding:17px;border-radius:50%}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAV ═══════ -->
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <div class="nav-logo" onclick="goPage('home')">
+      <div class="nav-logo-mark">n</div>
+      NEST
+    </div>
+    <nav class="nav-links">
+      <span class="nav-link active" id="nl-home" onclick="goPage('home')">Главная</span>
+      <span class="nav-link" id="nl-services" onclick="goPage('services')">Услуги</span>
+      <span class="nav-link" id="nl-projects" onclick="goPage('projects')">Проекты</span>
+      <span class="nav-link" id="nl-about" onclick="goPage('about')">О нас</span>
+      <span class="nav-link" id="nl-contact" onclick="goPage('contact')">Контакты</span>
+    </nav>
+    <div class="nav-right">
+      <span class="nav-phone"><span class="nav-phone-dot"></span>+38 (044) 700-15-25</span>
+      <button class="btn btn-terra btn-sm" onclick="openModal()">Оставить заявку</button>
+      <button class="hamb" onclick="document.getElementById('mobMenu').classList.add('open')"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" onclick="document.getElementById('mobMenu').classList.remove('open')">✕</button>
+  <span class="mob-link active" onclick="goPage('home');closeMob()">Главная</span>
+  <span class="mob-link" onclick="goPage('services');closeMob()">Услуги</span>
+  <span class="mob-link" onclick="goPage('projects');closeMob()">Проекты</span>
+  <span class="mob-link" onclick="goPage('about');closeMob()">О нас</span>
+  <span class="mob-link" onclick="goPage('contact');closeMob()">Контакты</span>
+  <button class="btn btn-terra btn-lg" onclick="openModal();closeMob()">Оставить заявку</button>
+</div>
+
+<!-- ████████  HOME  ████████ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <span class="hero-eyebrow fu d1">🏡 Ремонт квартир под ключ</span>
+      <h1 class="hero-title fu d2">Дом, в который<br>хочется<br><em>возвращаться</em></h1>
+      <p class="hero-sub fu d3">Дизайн, ремонт и обустройство квартир «под ключ». Прозрачная смета, фиксированный срок и гарантия 3 года на все работы.</p>
+      <div class="hero-ctas fu d4">
+        <button class="btn btn-terra btn-lg" onclick="openModal()">Оставить заявку</button>
+        <button class="btn btn-outline btn-lg" onclick="goPage('projects')">Смотреть проекты →</button>
+      </div>
+      <div class="hero-trust fu d4">
+        <div><div class="trust-num">450<span style="color:var(--terracotta)">+</span></div><div class="trust-label">квартир отремонтировано</div></div>
+        <div><div class="trust-num">3 года</div><div class="trust-label">гарантии на работы</div></div>
+        <div><div class="trust-num">97<span style="color:var(--terracotta)">%</span></div><div class="trust-label">сдано в срок</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=800&q=85&fit=crop" alt="Ремонт квартиры">
+      <div class="hero-card">
+        <div class="hero-card-icon">✓</div>
+        <div class="hero-card-text">
+          <strong>Гарантия 3 года</strong>
+          <span>На все виды работ</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="ticker-item">Бесплатный замер и смета</span>
+      <span class="ticker-item">Фиксированный срок</span>
+      <span class="ticker-item">Дизайн-проект в подарок</span>
+      <span class="ticker-item">Гарантия 3 года</span>
+      <span class="ticker-item">Своя бригада мастеров</span>
+      <span class="ticker-item">Бесплатный замер и смета</span>
+      <span class="ticker-item">Фиксированный срок</span>
+      <span class="ticker-item">Дизайн-проект в подарок</span>
+      <span class="ticker-item">Гарантия 3 года</span>
+      <span class="ticker-item">Своя бригада мастеров</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head-row">
+        <div>
+          <p class="section-label">Что мы делаем</p>
+          <h2 class="section-title">Виды ремонта</h2>
+          <p class="section-sub">От косметического обновления до полной перепланировки — подберём решение под ваш бюджет и сроки.</p>
+        </div>
+        <button class="btn btn-outline" onclick="goPage('services')">Все услуги →</button>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fu d1">
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500&q=80&fit=crop" alt="Косметический ремонт">
+            <div class="service-price-tag">от 4 500 ₴/м² <span>косметический</span></div>
+          </div>
+          <div class="service-body">
+            <div class="service-name">Косметический ремонт</div>
+            <p class="service-desc">Обновление отделки без затрагивания инженерных систем: покраска, обои, полы, потолки. Срок — от 2 недель.</p>
+            <span class="service-link" onclick="goPage('services')">Подробнее →</span>
+          </div>
+        </div>
+        <div class="service-card fu d2">
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?w=500&q=80&fit=crop" alt="Капитальный ремонт">
+            <div class="service-price-tag">от 8 900 ₴/м² <span>капитальный</span></div>
+          </div>
+          <div class="service-body">
+            <div class="service-name">Капитальный ремонт</div>
+            <p class="service-desc">Полная замена инженерных коммуникаций, стяжка, штукатурка, чистовая отделка под дизайн-проект.</p>
+            <span class="service-link" onclick="goPage('services')">Подробнее →</span>
+          </div>
+        </div>
+        <div class="service-card fu d3">
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?w=500&q=80&fit=crop" alt="Дизайн-проект">
+            <div class="service-price-tag">от 350 ₴/м² <span>дизайн-проект</span></div>
+          </div>
+          <div class="service-body">
+            <div class="service-name">Дизайн-проект</div>
+            <p class="service-desc">3D-визуализация, планировочные решения, подбор материалов и мебели. Бесплатно при заказе ремонта.</p>
+            <span class="service-link" onclick="goPage('services')">Подробнее →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section section-charcoal">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center">
+        <p class="section-label" style="justify-content:center">Как мы работаем</p>
+        <h2 class="section-title">Путь от идеи к новоселью</h2>
+      </div>
+      <div class="process-grid">
+        <div class="process-card"><div class="process-num">01</div><div class="process-title">Замер и смета</div><p class="process-desc">Приезжаем на объект, делаем замер и готовим детальную смету за 24 часа — бесплатно.</p></div>
+        <div class="process-card"><div class="process-num">02</div><div class="process-title">Дизайн-проект</div><p class="process-desc">Разрабатываем 3D-визуализацию интерьера, согласовываем материалы, цвета и планировку.</p></div>
+        <div class="process-card"><div class="process-num">03</div><div class="process-title">Ремонт</div><p class="process-desc">Бригада работает по графику. Прораб ведёт ежедневные фотоотчёты в личном чате с вами.</p></div>
+        <div class="process-card"><div class="process-num">04</div><div class="process-title">Новоселье</div><p class="process-desc">Сдаём квартиру с актом приёмки и гарантией 3 года. Уборка после ремонта — в подарок.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY PREVIEW -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head-row">
+        <div>
+          <p class="section-label">Портфолио</p>
+          <h2 class="section-title">Наши работы</h2>
+        </div>
+        <button class="btn btn-outline" onclick="goPage('projects')">Все проекты →</button>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item big" onclick="goPage('projects')">
+          <img src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=700&q=80&fit=crop" alt="Гостиная">
+          <div class="gallery-overlay"><span class="gallery-tag">Гостиная</span><div class="gallery-name">Квартира на Печерске</div><div class="gallery-meta">68 м² · капитальный ремонт</div></div>
+        </div>
+        <div class="gallery-item" onclick="goPage('projects')">
+          <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=500&q=80&fit=crop" alt="Кухня">
+          <div class="gallery-overlay"><span class="gallery-tag">Кухня</span><div class="gallery-name">Студия на Подоле</div></div>
+        </div>
+        <div class="gallery-item" onclick="goPage('projects')">
+          <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=500&q=80&fit=crop" alt="Ванная">
+          <div class="gallery-overlay"><span class="gallery-tag">Ванная</span><div class="gallery-name">Квартира на Оболони</div></div>
+        </div>
+        <div class="gallery-item" onclick="goPage('projects')">
+          <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=500&q=80&fit=crop" alt="Спальня">
+          <div class="gallery-overlay"><span class="gallery-tag">Спальня</span><div class="gallery-name">Дом в Конча-Заспе</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section class="section-sm section-sand">
+    <div class="wrap">
+      <div class="numbers-row">
+        <div class="number-card"><div class="number-big">450<span>+</span></div><div class="number-label">Квартир отремонтировано</div></div>
+        <div class="number-card"><div class="number-big">11</div><div class="number-label">Лет на рынке</div></div>
+        <div class="number-card"><div class="number-big">34</div><div class="number-label">Мастера в команде</div></div>
+        <div class="number-card"><div class="number-big">3 года</div><div class="number-label">Гарантии на ремонт</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head-row">
+        <div>
+          <p class="section-label">Отзывы</p>
+          <h2 class="section-title">Что говорят клиенты</h2>
+        </div>
+        <div style="text-align:right">
+          <div style="font-family:'Fraunces',serif;font-size:2.4rem;color:var(--terracotta);font-weight:600">4.9</div>
+          <div style="color:var(--terracotta)">★★★★★</div>
+          <div style="font-size:.78rem;color:var(--muted);margin-top:.2rem">186 отзывов</div>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Сделали ремонт за 6 недель, как и обещали. Команда аккуратная, каждый день убирали за собой. Результат — именно то, что мы видели в 3D-проекте.»</p>
+          <div class="review-author"><div class="review-avatar">ОБ</div><div class="review-name"><strong>Олег Бондаренко</strong><span>2-комнатная, Подол</span></div></div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Очень понравился подход — никаких скрытых платежей. Смета не изменилась за весь ремонт. Дизайнер прислушивался к каждому пожеланию.»</p>
+          <div class="review-author"><div class="review-avatar">КЛ</div><div class="review-name"><strong>Катерина Лозова</strong><span>Студия, Печерск</span></div></div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Делали капремонт двух ванных комнат и кухни. Качество плитки и сантехники — на высоте. Через год после ремонта всё ещё как новое.»</p>
+          <div class="review-author"><div class="review-avatar">ІМ</div><div class="review-name"><strong>Ірина Мельник</strong><span>3-комнатная, Оболонь</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="cta-banner">
+        <div>
+          <h2 class="cta-title">Готовы обновить квартиру?</h2>
+          <p class="cta-sub">Оставьте заявку — приедем на бесплатный замер и подготовим смету с дизайн-проектом в течение 24 часов.</p>
+        </div>
+        <div class="cta-actions">
+          <button class="btn btn-white btn-lg" onclick="openModal()">Оставить заявку</button>
+          <a href="tel:+380447001525" class="btn btn-outline-light btn-lg">📞 Позвонить</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-sand">
+    <div class="wrap">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start">
+        <div>
+          <p class="section-label">FAQ</p>
+          <h2 class="section-title">Частые вопросы</h2>
+          <p class="section-sub">Не нашли ответ? Свяжитесь с нами — ответим в течение часа.</p>
+          <button class="btn btn-dark" style="margin-top:1.5rem" onclick="openModal()">Задать вопрос</button>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Сколько стоит ремонт квартиры? <span class="faq-icon">+</span></button><div class="faq-a">Косметический ремонт — от 4 500 ₴/м², капитальный — от 8 900 ₴/м². Точная стоимость зависит от состояния квартиры и выбранных материалов. После замера готовим детальную смету бесплатно.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Сколько времени занимает ремонт? <span class="faq-icon">+</span></button><div class="faq-a">Косметический ремонт квартиры 50–70 м² — 2–4 недели. Капитальный ремонт с заменой коммуникаций — от 6 до 10 недель. Срок фиксируется в договоре.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Входит ли дизайн-проект в стоимость? <span class="faq-icon">+</span></button><div class="faq-a">Да, при заказе капитального ремонта 3D-дизайн-проект мы делаем бесплатно. Если нужен только дизайн-проект — стоимость от 350 ₴/м².</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Какая гарантия на работы? <span class="faq-icon">+</span></button><div class="faq-a">3 года на все виды выполненных работ — от стяжки и электрики до отделки. Гарантийные условия закреплены в договоре.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Можно ли жить в квартире во время ремонта? <span class="faq-icon">+</span></button><div class="faq-a">Для косметического ремонта одной комнаты — да, по согласованию. Для капитального ремонта рекомендуем временно освободить квартиру, так как одновременно идут пыльные и шумные работы.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /home -->
+
+
+<!-- ████████  SERVICES  ████████ -->
+<div id="page-services" class="page">
+  <div class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb"><span onclick="goPage('home')">Главная</span> / Услуги</div>
+      <h1>Услуги и цены</h1>
+      <p>Прозрачные тарифы на ремонт — без скрытых платежей и сюрпризов в смете</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center">
+        <p class="section-label" style="justify-content:center">Тарифы</p>
+        <h2 class="section-title">Выберите свой пакет</h2>
+      </div>
+      <div class="tiers-grid">
+        <div class="tier-card">
+          <div class="tier-name">Косметический</div>
+          <div class="tier-price">4 500 ₴ <span>/ м²</span></div>
+          <p class="tier-desc">Обновление отделки без изменения планировки и коммуникаций. Срок — 2–4 недели.</p>
+          <div class="tier-features">
+            <div class="tier-feature">Демонтаж старой отделки</div>
+            <div class="tier-feature">Шпатлёвка и покраска стен</div>
+            <div class="tier-feature">Укладка напольных покрытий</div>
+            <div class="tier-feature">Натяжные потолки</div>
+            <div class="tier-feature">Косметика сантехузла</div>
+          </div>
+          <button class="btn btn-outline btn-full" onclick="openModal()">Заказать расчёт</button>
+        </div>
+        <div class="tier-card featured">
+          <span class="tier-badge">Популярный</span>
+          <div class="tier-name">Капитальный</div>
+          <div class="tier-price">8 900 ₴ <span>/ м²</span></div>
+          <p class="tier-desc">Полная замена инженерных систем и чистовая отделка под дизайн-проект. Срок — 6–10 недель.</p>
+          <div class="tier-features">
+            <div class="tier-feature">Демонтаж до плит и стен</div>
+            <div class="tier-feature">Замена электрики и сантехники</div>
+            <div class="tier-feature">Стяжка пола и штукатурка стен</div>
+            <div class="tier-feature">Чистовая отделка под проект</div>
+            <div class="tier-feature">3D дизайн-проект в подарок</div>
+            <div class="tier-feature">Уборка после ремонта</div>
+          </div>
+          <button class="btn btn-terra btn-full" onclick="openModal()">Заказать расчёт</button>
+        </div>
+        <div class="tier-card">
+          <div class="tier-name">Премиум</div>
+          <div class="tier-price">от 14 000 ₴ <span>/ м²</span></div>
+          <p class="tier-desc">Эксклюзивный дизайн, премиальные материалы, индивидуальная мебель и декор. Срок — от 10 недель.</p>
+          <div class="tier-features">
+            <div class="tier-feature">Индивидуальный дизайн-проект</div>
+            <div class="tier-feature">Премиальные материалы и сантехника</div>
+            <div class="tier-feature">Мебель на заказ</div>
+            <div class="tier-feature">Системы умного дома</div>
+            <div class="tier-feature">Авторский надзор дизайнера</div>
+          </div>
+          <button class="btn btn-outline btn-full" onclick="openModal()">Заказать расчёт</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service breakdown -->
+  <section class="section section-sand">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center">
+        <p class="section-label" style="justify-content:center">Что входит</p>
+        <h2 class="section-title">Виды работ</h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-img"><img src="https://images.unsplash.com/photo-1581141849291-1125c7b692b5?w=500&q=80&fit=crop" alt="Демонтаж"></div>
+          <div class="service-body"><div class="service-name">Демонтаж и подготовка</div><p class="service-desc">Снос старых перегородок, демонтаж покрытий, вывоз строительного мусора, защита мебели и проёмов.</p></div>
+        </div>
+        <div class="service-card">
+          <div class="service-img"><img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500&q=80&fit=crop" alt="Электрика"></div>
+          <div class="service-body"><div class="service-name">Электрика и сантехника</div><p class="service-desc">Прокладка кабельных линий, установка щитков и розеток, замена труб водоснабжения и канализации.</p></div>
+        </div>
+        <div class="service-card">
+          <div class="service-img"><img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=500&q=80&fit=crop" alt="Стяжка"></div>
+          <div class="service-body"><div class="service-name">Стяжка и штукатурка</div><p class="service-desc">Выравнивание полов и стен по уровню, гидроизоляция влажных помещений, армирование углов.</p></div>
+        </div>
+        <div class="service-card">
+          <div class="service-img"><img src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?w=500&q=80&fit=crop" alt="Плитка"></div>
+          <div class="service-body"><div class="service-name">Плитка и сантехника</div><p class="service-desc">Укладка керамогранита и плитки, установка ванн, душевых кабин, смесителей и унитазов.</p></div>
+        </div>
+        <div class="service-card">
+          <div class="service-img"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500&q=80&fit=crop" alt="Отделка"></div>
+          <div class="service-body"><div class="service-name">Чистовая отделка</div><p class="service-desc">Покраска, обои, декоративная штукатурка, натяжные и подвесные потолки, плинтуса и наличники.</p></div>
+        </div>
+        <div class="service-card">
+          <div class="service-img"><img src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=500&q=80&fit=crop" alt="Мебель"></div>
+          <div class="service-body"><div class="service-name">Мебель и декор</div><p class="service-desc">Подбор и установка кухонного гарнитура, шкафов, освещения. Финальная расстановка по дизайн-проекту.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="cta-banner">
+        <div>
+          <h2 class="cta-title">Нужен индивидуальный расчёт?</h2>
+          <p class="cta-sub">Расскажите о вашей квартире — подготовим персональную смету с разбивкой по видам работ.</p>
+        </div>
+        <div class="cta-actions"><button class="btn btn-white btn-lg" onclick="openModal()">Оставить заявку</button></div>
+      </div>
+    </div>
+  </section>
+</div><!-- /services -->
+
+
+<!-- ████████  PROJECTS  ████████ -->
+<div id="page-projects" class="page">
+  <div class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb"><span onclick="goPage('home')">Главная</span> / Проекты</div>
+      <h1>Наши проекты</h1>
+      <p>450+ отремонтированных квартир: студии, апартаменты и дома по всему Киеву</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="filter-tabs">
+        <div class="filter-tab active" onclick="filterProjects(this,'all')">Все проекты</div>
+        <div class="filter-tab" onclick="filterProjects(this,'studio')">Студии</div>
+        <div class="filter-tab" onclick="filterProjects(this,'apartment')">Квартиры</div>
+        <div class="filter-tab" onclick="filterProjects(this,'house')">Дома</div>
+      </div>
+      <div class="projects-full-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section-sm section-charcoal">
+    <div class="wrap">
+      <div class="cta-banner" style="background:var(--terracotta)">
+        <div>
+          <h2 class="cta-title">Хотите такой же результат?</h2>
+          <p class="cta-sub">Покажем похожие проекты и подготовим смету под вашу планировку — бесплатно.</p>
+        </div>
+        <div class="cta-actions"><button class="btn btn-white btn-lg" onclick="openModal()">Оставить заявку</button></div>
+      </div>
+    </div>
+  </section>
+</div><!-- /projects -->
+
+
+<!-- ████████  ABOUT  ████████ -->
+<div id="page-about" class="page">
+  <div class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb"><span onclick="goPage('home')">Главная</span> / О нас</div>
+      <h1>О компании NEST</h1>
+      <p>11 лет создаём дома, в которые приятно возвращаться</p>
+    </div>
+  </div>
+
+  <!-- Story -->
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <p class="section-label">Наша история</p>
+          <h2 class="section-title">От частных<br>заказов до<br>команды мечты</h2>
+          <p class="section-sub" style="margin-bottom:1rem">NEST начался в 2014 году как небольшая бригада из трёх мастеров, которые делали ремонты для друзей и знакомых. Сарафанное радио сработало быстрее любой рекламы — уже через год у нас была очередь на 4 месяца вперёд.</p>
+          <p class="section-sub" style="margin-bottom:2rem">Сегодня NEST — это студия дизайна и команда из 34 специалистов: дизайнеры, прорабы, электрики, плиточники и мебельщики. Мы превратили ремонт в понятный, прозрачный и даже приятный процесс — для 450+ семей в Киеве.</p>
+          <div style="display:flex;gap:3rem;padding-top:2rem;border-top:1px solid var(--line);flex-wrap:wrap">
+            <div><div style="font-family:'Fraunces',serif;font-size:2.4rem;color:var(--terracotta);font-weight:600">450+</div><div style="font-size:.78rem;color:var(--muted);font-weight:600">квартир сдано</div></div>
+            <div><div style="font-family:'Fraunces',serif;font-size:2.4rem;color:var(--terracotta);font-weight:600">34</div><div style="font-size:.78rem;color:var(--muted);font-weight:600">мастера в команде</div></div>
+            <div><div style="font-family:'Fraunces',serif;font-size:2.4rem;color:var(--terracotta);font-weight:600">11</div><div style="font-size:.78rem;color:var(--muted);font-weight:600">лет на рынке</div></div>
+          </div>
+        </div>
+        <div class="split-img">
+          <img src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?w=700&q=80&fit=crop" alt="Команда NEST">
+          <div class="split-badge"><strong>2014</strong><span>год основания</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section section-sand">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center"><p class="section-label" style="justify-content:center">Принципы</p><h2 class="section-title">Чем мы отличаемся</h2></div>
+      <div class="values-grid">
+        <div class="value-card"><div class="value-icon">📋</div><div class="value-title">Честная смета</div><div class="value-desc">Фиксируем стоимость в договоре. Никаких доплат «по ходу дела».</div></div>
+        <div class="value-card"><div class="value-icon">📸</div><div class="value-title">Ежедневные отчёты</div><div class="value-desc">Фото с объекта каждый день в личном чате — вы всегда в курсе процесса.</div></div>
+        <div class="value-card"><div class="value-icon">🛡</div><div class="value-title">Гарантия 3 года</div><div class="value-desc">Письменная гарантия на все виды работ — от стяжки до финальной отделки.</div></div>
+        <div class="value-card"><div class="value-icon">🧹</div><div class="value-title">Чистота на объекте</div><div class="value-desc">Ежедневная уборка после работ и финальная генеральная уборка — бесплатно.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><p class="section-label">Этапы развития</p><h2 class="section-title">Наш путь</h2></div>
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-dot">14</div><div><div class="timeline-year">2014</div><div class="timeline-title">Первые заказы</div><p class="timeline-desc">Бригада из 3 человек начала делать ремонты для друзей и знакомых в Киеве.</p></div></div>
+        <div class="timeline-item"><div class="timeline-dot">17</div><div><div class="timeline-year">2017</div><div class="timeline-title">Своя студия дизайна</div><p class="timeline-desc">Наняли первого штатного дизайнера интерьеров и начали предлагать 3D-проекты клиентам.</p></div></div>
+        <div class="timeline-item"><div class="timeline-dot">20</div><div><div class="timeline-year">2020</div><div class="timeline-title">200 проектов</div><p class="timeline-desc">Превысили отметку в 200 отремонтированных квартир. Расширили команду до 20 мастеров.</p></div></div>
+        <div class="timeline-item"><div class="timeline-dot">23</div><div><div class="timeline-year">2023</div><div class="timeline-title">Гарантия 3 года</div><p class="timeline-desc">Ввели расширенную письменную гарантию на все виды работ — одну из самых долгих на рынке.</p></div></div>
+        <div class="timeline-item" style="padding-bottom:0"><div class="timeline-dot">25</div><div><div class="timeline-year">2025</div><div class="timeline-title">450+ квартир</div><p class="timeline-desc">Команда выросла до 34 специалистов. Запустили цифровой кабинет клиента с фотоотчётами в реальном времени.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section section-sand">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center"><p class="section-label" style="justify-content:center">Команда</p><h2 class="section-title">Люди NEST</h2></div>
+      <div class="team-grid">
+        <div class="team-card"><div class="team-img"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&q=80&fit=crop&crop=faces" alt="Основатель"></div><div class="team-info"><div class="team-name">Анна Литвин</div><div class="team-role">Основатель · Дизайнер</div></div></div>
+        <div class="team-card"><div class="team-img"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80&fit=crop&crop=faces" alt="Прораб"></div><div class="team-info"><div class="team-name">Сергей Гончар</div><div class="team-role">Главный прораб</div></div></div>
+        <div class="team-card"><div class="team-img"><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=300&q=80&fit=crop&crop=faces" alt="Дизайнер"></div><div class="team-info"><div class="team-name">Юлія Дорошенко</div><div class="team-role">Дизайнер интерьера</div></div></div>
+        <div class="team-card"><div class="team-img"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&q=80&fit=crop&crop=faces" alt="Менеджер"></div><div class="team-info"><div class="team-name">Максим Руденко</div><div class="team-role">Менеджер проектов</div></div></div>
+      </div>
+    </div>
+  </section>
+</div><!-- /about -->
+
+
+<!-- ████████  CONTACT  ████████ -->
+<div id="page-contact" class="page">
+  <div class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb"><span onclick="goPage('home')">Главная</span> / Контакты</div>
+      <h1>Свяжитесь с нами</h1>
+      <p>Ответим в течение часа в рабочее время и согласуем выезд на замер</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <p class="section-label">Контактная информация</p>
+          <h2 class="section-title" style="margin-bottom:1.5rem">Как нас найти</h2>
+          <div class="contact-block"><div class="contact-icon">📞</div><div><h4>Телефон</h4><p>+38 (044) 700-15-25</p><small>Пн–Сб: 9:00–19:00</small></div></div>
+          <div class="contact-block"><div class="contact-icon">✉️</div><div><h4>Email</h4><p>hello@nest-studio.ua</p><small>Отвечаем в течение 1 рабочего часа</small></div></div>
+          <div class="contact-block"><div class="contact-icon">📍</div><div><h4>Студия</h4><p>ул. Гончара, 23, Киев, 01054</p><small>Запись на консультацию по телефону</small></div></div>
+          <div class="contact-block"><div class="contact-icon">🏙</div><div><h4>Зона работы</h4><p>Киев и область</p><small>Выезд на замер — бесплатно</small></div></div>
+          <div class="map-placeholder">🗺 Карта — ул. Гончара, 23, Киев</div>
+        </div>
+
+        <div class="form-card">
+          <div class="form-title">Оставить заявку</div>
+          <p class="form-sub">Заполните форму — менеджер свяжется с вами в течение часа и согласует бесплатный замер.</p>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Ваше имя *</label><input class="form-input" placeholder="Анна Коваль" id="c-name"></div>
+            <div class="form-group"><label class="form-label">Телефон *</label><input class="form-input" type="tel" placeholder="+38 (0__) ___-__-__" id="c-phone"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="your@email.com" id="c-email"></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Тип ремонта</label>
+              <select class="form-input" id="c-type">
+                <option value="">Выберите…</option>
+                <option>Косметический</option>
+                <option>Капитальный</option>
+                <option>Премиум</option>
+                <option>Дизайн-проект</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">Площадь, м²</label><input class="form-input" type="number" placeholder="напр. 65" id="c-area"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Комментарий</label><textarea class="form-input" placeholder="Расскажите о вашей квартире, пожеланиях, сроках…" id="c-msg"></textarea></div>
+          <button class="btn btn-terra btn-full btn-lg" onclick="submitContact()">Отправить заявку →</button>
+          <div class="form-success" id="contactSuccess">✅ Заявка получена! Мы свяжемся с вами в течение часа.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /contact -->
+
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><div class="nav-logo-mark">n</div>NEST</div>
+        <p class="footer-desc">Студия ремонта и дизайна квартир под ключ. Работаем с 2014 года. Гарантия 3 года на все виды работ.</p>
+        <div class="footer-socials">
+          <button class="fsoc" onclick="showToast('Instagram @nest.studio.ua')">ig</button>
+          <button class="fsoc" onclick="showToast('Facebook NEST Studio')">fb</button>
+          <button class="fsoc" onclick="showToast('Pinterest NEST')">pt</button>
+          <button class="fsoc" onclick="showToast('Telegram @nest_studio')">tg</button>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Услуги</h4>
+        <span onclick="goPage('services')">Косметический ремонт</span>
+        <span onclick="goPage('services')">Капитальный ремонт</span>
+        <span onclick="goPage('services')">Премиум-ремонт</span>
+        <span onclick="goPage('services')">Дизайн-проект</span>
+        <span onclick="goPage('services')">Электрика и сантехника</span>
+      </div>
+      <div class="footer-col">
+        <h4>Компания</h4>
+        <span onclick="goPage('about')">О нас</span>
+        <span onclick="goPage('projects')">Проекты</span>
+        <a href="#">Гарантия</a>
+        <a href="#">Вакансии</a>
+        <span onclick="goPage('contact')">Контакты</span>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <a href="tel:+380447001525" style="font-weight:700;font-size:1.05rem;color:var(--cream)">+38 (044) 700-15-25</a>
+        <a href="mailto:hello@nest-studio.ua">hello@nest-studio.ua</a>
+        <span>ул. Гончара, 23, Киев</span>
+        <span>Пн–Сб: 9:00–19:00</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 NEST Studio. Все права защищены.</span>
+      <div class="footer-legal"><a href="#">Публичная оферта</a><a href="#">Конфиденциальность</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ FLOATING CTA ══ -->
+<button class="float-cta" onclick="openModal()">
+  🏡 <span class="fc-text">Оставить заявку</span>
+</button>
+
+<!-- ══ MODAL ══ -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <p class="modal-eyebrow">Бесплатная консультация</p>
+    <h3 class="modal-title">Оставить заявку</h3>
+    <p class="modal-sub">Перезвоним в течение часа и согласуем бесплатный замер вашей квартиры.</p>
+    <div class="form-group"><label class="form-label">Ваше имя</label><input class="form-input" placeholder="Анна Коваль" id="m-name"></div>
+    <div class="form-group"><label class="form-label">Телефон</label><input class="form-input" type="tel" placeholder="+38 (0__) ___-__-__" id="m-phone"></div>
+    <div class="form-group"><label class="form-label">Тип ремонта</label>
+      <select class="form-input" id="m-type">
+        <option value="">Выберите…</option>
+        <option>Косметический</option>
+        <option>Капитальный</option>
+        <option>Премиум</option>
+        <option>Дизайн-проект</option>
+        <option>Не определился</option>
+      </select>
+    </div>
+    <button class="btn btn-terra btn-full btn-lg" onclick="submitModal()">Отправить →</button>
+    <div class="form-success" id="modalSuccess">✅ Спасибо! Мы скоро свяжемся с вами.</div>
+  </div>
+</div>
+
+<div class="toast" id="globalToast"></div>
+
+<script>
+/* ── Router ── */
+const PAGES=['home','services','projects','about','contact'];
+function goPage(id){
+  PAGES.forEach(p=>{
+    document.getElementById('page-'+p)?.classList.remove('active');
+    document.getElementById('nl-'+p)?.classList.remove('active');
+  });
+  document.getElementById('page-'+id)?.classList.add('active');
+  document.getElementById('nl-'+id)?.classList.add('active');
+  document.querySelectorAll('.mob-link').forEach((l,i)=>l.classList.toggle('active',PAGES[i]===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='projects')renderProjects('all');
+}
+function closeMob(){document.getElementById('mobMenu').classList.remove('open')}
+
+/* ── FAQ ── */
+function toggleFaq(btn){
+  const a=btn.nextElementSibling;
+  const open=btn.classList.contains('open');
+  document.querySelectorAll('.faq-q.open').forEach(b=>{b.classList.remove('open');b.nextElementSibling.classList.remove('open')});
+  if(!open){btn.classList.add('open');a.classList.add('open')}
+}
+
+/* ── Toast ── */
+function showToast(msg){
+  const t=document.getElementById('globalToast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+/* ── Modal ── */
+function openModal(){document.getElementById('modalOverlay').classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow=''}
+function submitModal(){
+  const name=document.getElementById('m-name').value.trim();
+  const phone=document.getElementById('m-phone').value.trim();
+  if(!name||!phone){showToast('⚠️ Заполните имя и телефон');return}
+  document.getElementById('modalSuccess').classList.add('show');
+  showToast('✅ Заявка отправлена!');
+  setTimeout(()=>{
+    closeModal();
+    document.getElementById('modalSuccess').classList.remove('show');
+    document.getElementById('m-name').value='';
+    document.getElementById('m-phone').value='';
+    document.getElementById('m-type').value='';
+  },1800);
+}
+
+/* ── Contact page form ── */
+function submitContact(){
+  const name=document.getElementById('c-name').value.trim();
+  const phone=document.getElementById('c-phone').value.trim();
+  if(!name||!phone){showToast('⚠️ Заполните имя и телефон');return}
+  document.getElementById('contactSuccess').classList.add('show');
+  showToast('✅ Заявка отправлена!');
+  ['c-name','c-phone','c-email','c-type','c-area','c-msg'].forEach(id=>document.getElementById(id).value='');
+}
+
+/* ── Projects data & filter ── */
+const PROJECTS=[
+  {cat:'apartment',tag:'Гостиная',name:'Квартира на Печерске',meta:'68 м² · капитальный ремонт',img:'https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=500&q=80&fit=crop'},
+  {cat:'studio',tag:'Кухня',name:'Студия на Подоле',meta:'34 м² · косметический',img:'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=500&q=80&fit=crop'},
+  {cat:'apartment',tag:'Ванная',name:'Квартира на Оболони',meta:'72 м² · капитальный ремонт',img:'https://images.unsplash.com/photo-1620626011761-996317b8d101?w=500&q=80&fit=crop'},
+  {cat:'house',tag:'Спальня',name:'Дом в Конча-Заспе',meta:'180 м² · премиум',img:'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=500&q=80&fit=crop'},
+  {cat:'apartment',tag:'Кухня',name:'Квартира на Лукьяновке',meta:'55 м² · капитальный ремонт',img:'https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?w=500&q=80&fit=crop'},
+  {cat:'studio',tag:'Гостиная',name:'Студия на Позняках',meta:'28 м² · косметический',img:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500&q=80&fit=crop'},
+  {cat:'apartment',tag:'Ванная',name:'Квартира на Троещине',meta:'80 м² · капитальный ремонт',img:'https://images.unsplash.com/photo-1620626011761-996317b8d101?w=500&q=80&fit=crop&crop=right'},
+  {cat:'house',tag:'Гостиная',name:'Таунхаус в Софиевке',meta:'160 м² · премиум',img:'https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=500&q=80&fit=crop&crop=right'},
+  {cat:'studio',tag:'Спальня',name:'Студия на Виноградаре',meta:'31 м² · косметический',img:'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=500&q=80&fit=crop&crop=right'},
+];
+function renderProjects(filter){
+  const grid=document.getElementById('projectsGrid');
+  if(!grid)return;
+  const items=filter==='all'?PROJECTS:PROJECTS.filter(p=>p.cat===filter);
+  grid.innerHTML=items.map(p=>`
+    <div class="project-full-card" onclick="openModal()">
+      <img src="${p.img}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=500&q=80'">
+      <div class="gallery-overlay"><span class="gallery-tag">${p.tag}</span><div class="gallery-name">${p.name}</div><div class="gallery-meta">${p.meta}</div></div>
+    </div>`).join('');
+}
+function filterProjects(btn,cat){
+  document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  renderProjects(cat);
+}
+
+/* ── Init ── */
+document.addEventListener('DOMContentLoaded',()=>renderProjects('all'));
+</script>
+</body>
+</html>
